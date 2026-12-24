@@ -1,5 +1,9 @@
 # Tasklane · Project workspace
 
+[Open the live demo](https://tasklane-malta.up.railway.app) · [API overview](https://tasklane-malta.up.railway.app/api)
+
+Use the privately supplied reviewer accounts. The first request can take longer while the demo wakes up.
+
 A responsive dashboard for assigning tasks, tracking deadlines and closing overdue tasks. Admins manage the entire team's work. Members see their own assignments and update progress from the task list.
 
 **React 19 · TypeScript 7 · Vite 8 · Playwright with Chrome**
@@ -102,10 +106,12 @@ Remove-Item Env:TASKLANE_FULL_TEST
 - TypeScript checking and the Vite production build passed on Node 24.21.0.
 - Chrome passed the full two-role browser workflow at desktop and phone widths. Viewports included 1440 × 1140, 390 × 844 and 360 × 800.
 - The test checked navigation, scope, filters, assignment, overdue controls, sign-out, horizontal overflow and status badge placement. No page exceptions or HTTP errors appeared during the passing run.
-- All screenshots above use local demo data. Physical devices, other browser engines, Windows and the hosted environment remain unverified.
+- All screenshots above use local demo data. The hosted workflow also passed in Chrome on Windows at desktop and mobile widths. Physical devices and other browser engines remain unverified.
 
 ## Deployment
 
-**Local verification only.** The backend requires a hosted API URL before submission. The frontend can be served separately.
+The hosted demo uses the [Railway build](https://github.com/amaansayed184/tasklane-laravel-api#redeploy-on-railway). The image builds the frontend with `VITE_API_URL=/api` and serves it alongside Laravel at the same HTTPS origin. The hosted check covered sign-in, task creation, a member update, an overdue task, admin closure and sign-out.
+
+### Hosting React separately
 
 Set `VITE_API_URL` to the HTTPS API base including `/api` **before** building. Set Laravel's allowed frontend origin to the exact HTTPS site origin, then refresh cached configuration. Run `npm ci` and `npm run build`. Serve `dist/` at the root of an HTTPS static site. Hash links need no server rewrite. Never serve the Vite development server publicly. Rebuild if the public API origin changes. Verify sign-in, CORS, creation, update and close in a private browser session.
